@@ -1,2 +1,25 @@
-# WPS-Education-Edition-Teaching-and-Learning-Platform-Set-of-Exercises-bypass
-WPS教育版套题练习复制答案脚本
+# WPS 实训题自动答题脚本
+
+本脚本用于将 WPS 实训中的「参考答案」文件夹内容，自动复制到对应的「作答文件」文件夹中，用于本地练习或自测使用。
+
+## 原理说明
+
+1. WPS 教育版在生成实训练习时，会在用户文档目录下自动创建练习题目录，并**同时生成对应的题目文件和参考答案文件**，两者的目录结构基本一致，仅文件内容不同。
+2. 脚本会在当前用户的 `Documents` 目录下自动查找：
+   - `wpsexam` 或 `wpaexam` 目录（存在其一即可）
+3. 在该目录中定位：
+   - `wps000000001_参考答案`
+   - `wps000000001_作答文件`
+4. 遍历 `参考答案_题目*` 文件夹，将其中的文件按题目编号复制/替换到对应的 `作答文件_题目*` 文件夹中：
+   - 保留原有的子目录结构
+   - 跳过 `~$` 开头的临时文件
+   - 已存在的同名文件会被参考答案覆盖（替换）
+
+## 使用方法
+
+在装有Python的电脑下直接打开即可
+
+## 注意事项
+
+只有练习模式<img width="154" height="120" alt="image" src="https://github.com/user-attachments/assets/be23d61a-e9f4-4bad-914b-29ffc9f6be4d" />可以用，考试模式<img width="142" height="109" alt="image" src="https://github.com/user-attachments/assets/d152ea12-e7e7-4a3e-9e9f-488a9fa902f2" />是用不了的
+
